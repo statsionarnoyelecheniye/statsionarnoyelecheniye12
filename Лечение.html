@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Медведевская ЦРБ | Лечение в Марий Эл — максимум информации</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', 'Roboto', sans-serif;
+      background-color: #f5fafd;
+      color: #1a2c3e;
+      line-height: 1.5;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+    h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #1f5e3a, #0f3b24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #1f5e3a;
+      border-left: 5px solid #2c9b6e;
+      padding-left: 1rem;
+    }
+    h3 { font-size: 1.3rem; margin-bottom: 0.75rem; color: #1e4a76; }
+    .section { padding: 3rem 0; border-bottom: 1px solid #e2edf2; }
+    .section:last-child { border-bottom: none; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.6rem;
+      box-shadow: 0 12px 28px rgba(0, 32, 32, 0.06);
+      border: 1px solid #eef3f5;
+      transition: all 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 20px 32px rgba(0, 0, 0, 0.08); }
+    .price-badge {
+      background: #ecfdf3;
+      border-radius: 60px;
+      padding: 0.5rem 1.2rem;
+      display: inline-block;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: #11734c;
+      margin-bottom: 1rem;
+    }
+    .badge-light {
+      background: #eef2ff;
+      color: #1f5e3a;
+      border-radius: 40px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .service-list {
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+    .service-list li {
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+    .service-list i { color: #2c9b6e; width: 1.3rem; }
+    .two-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .info-block {
+      background: white;
+      border-radius: 28px;
+      padding: 1.6rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #e0edf0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1f5e3a;
+      color: white;
+      padding: 0.7rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #1f5e3a;
+      color: #1f5e3a;
+    }
+    .btn-outline:hover { background: #1f5e3a10; }
+    .btn-primary { background: #1f5e3a; color: white; }
+    .btn-primary:hover { background: #0f4a2f; transform: translateY(-2px); }
+    .flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .form-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: 0 20px 35px rgba(31, 94, 58, 0.08);
+      margin-top: 1.5rem;
+      border: 1px solid #d9eae3;
+    }
+    .form-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .form-list li {
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .form-list label {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #1e4a2e;
+    }
+    .form-list input, .form-list select, .form-list textarea {
+      padding: 0.9rem 1rem;
+      border-radius: 20px;
+      border: 1px solid #cbdcd6;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fff;
+    }
+    .form-list input:focus, .form-list textarea:focus {
+      outline: none;
+      border-color: #2c9b6e;
+      box-shadow: 0 0 0 3px rgba(44, 155, 110, 0.2);
+    }
+    .radio-group {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 0.3rem;
+    }
+    .radio-group label {
+      font-weight: normal;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .result-message {
+      background: #eef2ff;
+      border-radius: 28px;
+      padding: 1.2rem;
+      margin-top: 1.5rem;
+      display: none;
+    }
+    .result-message.show { display: block; }
+    .copy-btn {
+      background: #2c9b6e;
+      margin-top: 0.8rem;
+    }
+    .collapsible {
+      background-color: #eef5f0;
+      border-radius: 28px;
+      margin-top: 1rem;
+    }
+    .collapsible-header {
+      padding: 1rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .collapsible-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 1.5rem;
+    }
+    .collapsible-content.show {
+      max-height: 800px;
+      padding: 0 1.5rem 1.2rem 1.5rem;
+    }
+    .footer {
+      background: #0e2a22;
+      color: #cbdcd6;
+      padding: 2rem 0;
+      margin-top: 2rem;
+    }
+    .footer a { color: #c3f2df; text-decoration: none; }
+    .faq-item { margin-bottom: 1.2rem; }
+    .faq-question { font-weight: 700; color: #1f5e3a; margin-bottom: 0.3rem; }
+    @media (max-width: 680px) {
+      .container { padding: 0 18px; }
+      h1 { font-size: 1.9rem; }
+      h2 { font-size: 1.5rem; }
+      .section { padding: 2rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+<main>
+  <div class="container" style="padding-top: 2.5rem; padding-bottom: 1rem;">
+    <div class="flex-between">
+      <div>
+        <span class="badge-light"><i class="fas fa-stethoscope"></i> Медведевская ЦРБ </span>
+        <h1>Лечение и обследование<br>в Республике Марий Эл</h1>
+      </div>
+      <div>
+        <div class="price-badge"><i class="fas fa-ruble-sign"></i> 16 100 ₽ — без больничного</div>
+        <div class="price-badge" style="background:#eef2ff;"><i class="fas fa-file-medical"></i> 18 200 ₽ — с больничным листом</div>
+      </div>
+    </div>
+    <div class="info-block" style="margin-top: 1.5rem; background: #fff3e0; border-left: 5px solid #f5a623;">
+      <i class="fas fa-fire" style="color: #f5a623;"></i> <strong>Горящие места и ближайшие свободные даты</strong> — уточняйте у администратора в MAX или по телефону.
+    </div>
+  </div>
+
+  <!-- Программа полностью -->
+  <div class="section">
+    <div class="container">
+      <h2><i class="fas fa-check-circle"></i> Что входит в программу</h2>
+      <div class="two-columns">
+        <div class="info-block"><h3><i class="fas fa-hotel"></i> Проживание и питание</h3><ul class="service-list"><li><i class="fas fa-bed"></i> 6 дней / 7 ночей в 4-местных палатах</li><li><i class="fas fa-utensils"></i> Диетическое 3-разовое питание</li><li><i class="fas fa-bus"></i> Бесплатный трансфер: г. Казань / г. Чебоксары</li><li><i class="fas fa-chalkboard-user"></i> Наблюдение врачом-терапевтом</li></ul></div>
+        <div class="info-block"><h3><i class="fas fa-microscope"></i> Диагностика и анализы</h3><ul class="service-list"><li><i class="fas fa-tint"></i> Общий и биохимический анализ крови, общий анализ мочи</li><li><i class="fas fa-heartbeat"></i> УЗИ экспертного класса (брюшная полость, почки, малый таз, предстательная железа, щитовидная железа, ЭХОКГ)</li><li><i class="fas fa-x-ray"></i> Рентгенография, маммография, ЭКГ</li></ul></div>
+        <div class="info-block"><h3><i class="fas fa-spa"></i> Лечение и восстановление</h3><ul class="service-list"><li><i class="fas fa-syringe"></i> Общесоматическое лечение (капельницы, уколы)</li><li><i class="fas fa-hand-holding-heart"></i> Массаж + физиотерапия — 5 сеансов</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Врачи -->
+  <div class="section" style="background: #f9fefb;">
+    <div class="container">
+      <h2><i class="fas fa-user-md"></i> Врачи-специалисты</h2>
+      <div class="info-block">
+        <p>В рамках программы вы можете получить <strong>консультации 7 врачей на выбор</strong> из следующего списка:</p>
+        <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div class="card" style="padding: 1rem;"><i class="fas fa-female"></i> Гинеколог</div>
+          <div class="card" style="padding: 1rem;"><i class="fas fa-prostate"></i> Уролог (только в Медведево)</div>
+          <div class="card" style="padding: 1rem;"><i class="fas fa-allergies"></i> Дерматолог</div>
+          <div class="card" style="padding: 1rem;"><i class="fas fa-eye"></i> Офтальмолог</div>
+          <div class="card" style="padding: 1rem;"><i class="fas fa-brain"></i> Невролог</div>
+          <div class="card" style="padding: 1rem;"><i class="fas fa-thyroid"></i> Эндокринолог</div>
+          <div class="card" style="padding: 1rem;"><i class="fas fa-heartbeat"></i> Кардиолог</div>
+          <div class="card" style="padding: 1rem;"><i class="fas fa-stomach"></i> Гастроэнтеролог</div>
+          <div class="card" style="padding: 1rem;"><i class="fas fa-cut"></i> Хирург</div>
+          <div class="card" style="padding: 1rem;"><i class="fas fa-head-side-medical"></i> ЛОР</div>
+          <div class="card" style="padding: 1rem;"><i class="fas fa-lungs"></i> Пульмонолог</div>
+        </div>
+        <p class="badge-light" style="margin-top: 1rem;"><i class="fas fa-info-circle"></i> Вы выбираете 7 специалистов из перечисленных по приезду в больницу.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Стоимость и оплата подробно -->
+  <div class="section" style="background: #fefef7;">
+    <div class="container">
+      <h2><i class="fas fa-coins"></i> Стоимость и порядок оплаты</h2>
+      <div class="card-grid">
+        <div class="card"><i class="fas fa-credit-card"></i><h3>Бронирование места</h3><p class="price-badge">6 200 ₽</p><p class="badge-light"><i class="fas fa-mobile-alt"></i> Оплата по реквизитам</p><p><strong>Оплачивается онлайн за 10 дней до заезда</strong> после подтверждения администратором.</p></div>
+        <div class="card"><i class="fas fa-hospital-user"></i><h3>Без больничного</h3><p class="price-badge">9 900 ₽</p><p class="badge-light"><i class="fas fa-mobile-alt"></i> Оплата наличными / картой в кассе больницы при заезде.</p></div>
+        <div class="card"><i class="fas fa-file-invoice"></i><h3>С больничным</h3><p class="price-badge">12 000 ₽</p><p class="badge-light"><i class="fas fa-mobile-alt"></i> Оплата наличными / картой в кассе больницы при заезде.</p>
+        <p class="info-block"><i class="fas fa-file-signature"></i> <strong>Электронный больничный лист</strong> — появляется на Госуслугах в день закрытия, не раньше 15:00–16:00. Если не отобразился после 16:00 — напишите администратору.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Налоговый вычет 13% подробно -->
+  <div class="section">
+    <div class="container">
+      <h2><i class="fas fa-percent"></i> Налоговый вычет 13%</h2>
+      <div class="info-block">
+        <p>Вы имеете право вернуть <strong>13% от суммы, потраченной на медицинские услуги</strong> (9 900 ₽ или 12 000 ₽). Это составит:</p>
+        <ul class="service-list">
+          <li><i class="fas fa-ruble-sign"></i> При оплате 9 900 ₽ — возврат <strong>1 287 ₽</strong></li>
+          <li><i class="fas fa-ruble-sign"></i> При оплате 12 000 ₽ — возврат <strong>1 560 ₽</strong></li>
+        </ul>
+        <p><strong>Кто может получить вычет?</strong> Работающие граждане, платящие НДФЛ (налог на доходы физических лиц) по ставке 13%. Пенсионеры могут оформить вычет через работающего родственника.</p>
+        <p><strong>Какие документы нужны?</strong></p>
+        <ul class="service-list">
+          <li><i class="fas fa-passport"></i> Паспорт гражданина РФ</li>
+          <li><i class="fas fa-id-card"></i> ИНН</li>
+          <li><i class="fas fa-receipt"></i> Чек об оплате медицинских услуг (кассовый чек из больницы)</li>
+          <li><i class="fas fa-file-medical"></i> Справка об оплате медицинских услуг для налоговых органов (выдаётся по запросу в больнице)</li>
+        </ul>
+        <p><strong>Как вернуть деньги?</strong></p>
+        <ol class="service-list" style="list-style: decimal; margin-left: 1.5rem;">
+          <li>Через налоговую инспекцию по месту жительства (подаёте декларацию 3-НДФЛ и документы).</li>
+        </ol>
+        <p class="badge-light"><i class="fas fa-info-circle"></i> Для пенсионеров: можно взять копию паспорта и ИНН работающего родственника, который будет оформлять вычет.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Дополнительные платные услуги (без цен) -->
+  <div class="section">
+    <div class="container">
+      <h2><i class="fas fa-plus-circle"></i> Дополнительные платные услуги</h2>
+      <div class="card-grid">
+        <div class="card">УЗИ сосудов шеи (БЦА) ~ 800 ₽</div>
+        <div class="card">УЗИ вен нижних конечностей ~ 800 ₽</div>
+        <div class="card">УЗИ молочных желез ~ 650 ₽</div>
+        <div class="card">Колоноскопия без наркоза ~ 2 500 ₽ / с наркозом ~ 6 000 ₽, удаление полипов ~ 1 500 ₽, биопсия</div>
+        <div class="card">ФГДС (на ультрасовременном оборудовании) ~ 1 500 ₽</div>
+        <div class="card">Плазмаферез внутрисуставной (уколы плазмы в сустав) ~ 3 300 ₽</div>
+        <div class="card">Компьютерная томография зрения (КТ глаз) ~ 300 ₽ </div>
+        <div class="card">СМАД, ХОЛТЕР (суточное мониторирование) ~ 850 ₽ </div>
+        <div class="card">Удаление варикоза лазером ~ 25 000 ₽</div>
+        <div class="card">Удаление геморроя лазером ~ 20 000 ₽</div>
+      </div>
+      <p class="badge-light" style="margin-top:1rem;"><i class="fas fa-file-invoice-dollar"></i> С ценами на дополнительные услуги можно ознакомится в кассе больницы.</p>
+    </div>
+  </div>
+
+  <!-- Бронирование и условия -->
+  <div class="section">
+    <div class="container">
+      <h2><i class="fas fa-calendar-check"></i> Как забронировать место</h2>
+      <div class="info-block">
+        <ol class="service-list" style="list-style: decimal; margin-left: 1.5rem;">
+          <li><strong>Предварительная запись</strong> — оставьте заявку через форму ниже (или по телефону).</li>
+          <li><strong>Связь с администратором</strong> — Вы получите сообщение для копирования. Отправьте его в MAX, администратор уточнит наличие мест и запишет Вас.</li>
+          <li><strong>Подтверждение предварительной записи</strong> (за 10 дней до заезда) — Вам позвонит администратор и отправит реквизиты для оплаты бронирования (6 200 ₽). Оплата брони производится за неделю до заезда. После оплаты обязательно вышлите чек администратору в MAX.</li>
+          <li><strong>Инфорамия по организованному заезду</strong> — в понедельник перед заездом будет создана группа в МАХ, где разместят подробную информацию: время и место сбора, что взять с собой.</li>
+          <li><strong>Инфорамия по самостоятельному заезду</strong> — после оплаты брони Вам отправят в личные сообщения подробную информацию: время и место сбора, что взять с собой.</li>
+          <li><strong>Заезд и оплата в больнице</strong> — приезжаете на трансфере или самостоятельно. В кассе больницы оплачиваете оставшуюся сумму (9 900 ₽ или 12 000 ₽) наличными или картой.</li>
+        </ol>
+        <p><i class="fas fa-exclamation-triangle"></i> <strong>Условия отмены:</strong> Возврат стоимости бронирования возможен при уведомлении администратора за 24 часа до даты заезда.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Форма предварительной записи -->
+  <div class="section" id="pre-registration">
+    <div class="container">
+      <h2><i class="fas fa-pen-alt"></i> Предварительная запись (форма)</h2>
+      <div class="form-card">
+        <p>Заполните все поля. После отправки скопируйте сообщение и отправьте его администратору в <strong>MAX</strong> на номер +7 902 672 14 54 (это основной мессенджер для связи).</p>
+        <form id="bookingForm">
+          <ul class="form-list">
+            <li><label><i class="fas fa-calendar-alt"></i> Желаемая дата заезда (ориентировочно - среда / четверг) *</label><input type="date" id="visitDate" required></li>
+            <li><label><i class="fas fa-user"></i> ФИО *</label><input type="text" id="fullname" placeholder="Фамилия имя отчество (кто едет)" required></li>
+            <li><label><i class="fas fa-map-marker-alt"></i> Регион *</label><input type="text" id="region" placeholder="Республика, населенный пункт" required></li>
+            <li><label><i class="fas fa-phone-alt"></i> Телефон *</label><input type="tel" id="phone" placeholder="Контактный номер телефона" required></li>
+            <li><label><i class="fas fa-bus"></i> Нужен ли трансфер?</label><div class="radio-group"><label><input type="radio" name="transfer" value="Трансфер"> Да</label><label><input type="radio" name="transfer" value="Нет, добираемся до больницы своим ходом"> Нет </label></div></li>
+            <li><label><i class="fas fa-comment"></i> Дополнительно </label><textarea rows="2" id="comment" placeholder="Например: забрать на остановке в г. Новочебоксарск, ....."></textarea></li>
+          </ul>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-envelope"></i> Сформировать сообщение</button>
+        </form>
+        <div id="resultBlock" class="result-message">
+          <p><strong><i class="fab fa-max"></i> Скопируйте текст и отправьте в MAX на номер +7 902 672 14 54:</strong></p>
+          <div style="background:#f3f9f5; padding:1rem; border-radius:20px; white-space:pre-wrap; font-family:monospace;" id="messageText"></div>
+          <button id="copyBtn" class="btn copy-btn"><i class="fas fa-copy"></i> Скопировать сообщение</button>
+          <p class="badge-light" style="margin-top: 0.8rem;">Также можно позвонить: <strong>+7 902 434 81 54</strong> (пн–пт 8:00–17:00).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Трансфер -->
+   <div class="section" style="background: #f0f6fa;">
+    <div class="container">
+      <h2><i class="fas fa-map-marker-alt"></i> Трансфер — места и время</h2>
+       	
+	  <h3><i class="fas fa-map-marker-alt"></i> Республика Татарстан</h3>
+        <div class="card-grid">
+            <div class="info-block">
+                <h4><i class="fas fa-hotel"></i> г. Казань — Гостиница «Волга»</h4>
+                <p><strong>Среда, 12:00</strong><br>ул. Саид‑Галеева, д. 1</p>
+                <div class="bus-note"><i class="fas fa-bus"></i> Номер автобуса сообщим в день выезда.</div>
+            </div>
+            <div class="info-block">
+                <h4><i class="fas fa-hotel"></i> г. Казань — Остановка у магазина «Бахетле»</h4>
+                <p><strong>Среда, 12:30</strong><br>ул. Залесная</p>
+                <div class="bus-note"><i class="fas fa-bus"></i> Номер автобуса сообщим в день выезда.</div>
+            </div>
+            <div class="info-block">
+                <h4><i class="fas fa-hotel"></i> г. Казань — Остановка «Ильинское»</h4>
+                <p><strong>Среда, 12:50</strong><br>Зеленодольский район</p>
+                <div class="bus-note"><i class="fas fa-bus"></i> Номер автобуса сообщим в день выезда.</div>
+            </div>
+        </div>
+      	
+	  <h3><i class="fas fa-map-marker-alt"></i> Удмуртская республика / Кировская область</h3>
+        <div class="card-grid">
+            <div class="info-block">
+                <h4><i class="fas fa-train"></i> г. Казань — Центральный вход на жд вокзал Казань-1</h4>
+                <p><strong>Среда, 12:10</strong><br>Привокзальная площадь, д. 1А</p>
+                <div class="bus-note"><i class="fas fa-user-check"></i> Встречает сопровождающий у скульптур белых барсов</div>
+            </div>
+        </div>
+       	
+	 <h3><i class="fas fa-map-marker-alt"></i> Чувашская республика</h3>
+        <div class="card-grid">
+            <div class="info-block">
+                <h4><i class="fas fa-train"></i> г. Чебоксары — Железнодорожный вокзал</h4>
+                <p><strong>Четверг, 11:00</strong><br>ул. Привокзальная, д. 1</p>
+                <div class="bus-note"><i class="fas fa-bus"></i> Номер автобуса сообщим в день выезда.</div>
+            </div>
+            <div class="info-block">
+                <h4><i class="fas fa-bus"></i> г. Новочебоксарск — Остановка «Школа №19»</h4>
+                <p><strong>Четверг, 11:20</strong><br>ул. Советская</p>
+                <div class="bus-note"><i class="fas fa-bus"></i> Номер автобуса сообщим в день выезда.</div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- Что взять с собой -->
+  <div class="section">
+    <div class="container">
+      <h2><i class="fas fa-suitcase"></i> Что взять с собой (памятка)</h2>
+      <div class="two-columns">
+        <div class="info-block"><h3><i class="fas fa-id-card"></i> Документы</h3><ul class="service-list"><li>Паспорт гражданина РФ</li><li>СНИЛС</li><li>Результаты флюорографии (при наличии)</li><li>Прошлые обследования (по желанию)</li><li>ИНН (для налогового вычета)</li></ul></div>
+        <div class="info-block"><h3><i class="fas fa-tshirt"></i> Личные вещи и гигиена</h3><ul class="service-list"><li>Кружка, ложка</li><li>Пеленка (для процедур)</li><li>Полотенце, тапочки</li><li>Удобная одежда, спортивный костюм</li><li>Набор средств личной гигиены</li><li>Лекарства, которые принимаете постоянно</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Договор оферты (сворачиваемый) -->
+  <div class="section">
+    <div class="container">
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapse(this)">
+          <span><i class="fas fa-gavel"></i> Договор публичной оферты</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="collapsible-content">
+          <div style="font-size: 0.9rem; line-height: 1.5; max-height: 500px; overflow-y: auto; padding-right: 8px;">
+            <h4>1. Общие положения</h4>
+            <p>1.1. Данный документ является официальным предложением (публичной офертой) и содержит все условия по оказанию услуг сервиса по информационному и консультационному сопровождению, обучению, бронированию мест для прохождения лечения и (или) обследования и прочая сопутствующая деятельность (далее Услуга бронирования) для полностью дееспособного физического лица (Далее - Заказчик), которое примет настоящее предложение на указанных ниже условиях.</p>
+            <p>1.2. В соответствии с пунктом 2 статьи 437 Гражданского Кодекса Российской Федерации (далее - ГК РФ), публичная оферта – это содержащее все существенные условия договора предложение, из которого усматривается воля лица, делающего предложение, заключить договор на указанных в предложении условиях с любым, кто отзовется на это предложение.</p>
+            <p>1.3. Акцепт - ответ лица, которому адресована оферта, о ее принятии (п.1. ст. 438 ГК РФ). Совершение лицом, получившим оферту, в срок, установленный для ее акцепта, действий по выполнению указанных в ней условий договора (оплата услуг и др.) считается акцептом, согласно п.3. ст.438 ГК РФ.</p>
+            <p>1.4. Моментом полного и безоговорочного принятия Заказчиком предложения исполнителя заключить договор оферты (акцептом оферты) считается факт подтверждения готовности совершить оплату услуги Исполнителя, посредством оплаты на расчетный счет или наличными.</p>
+            <p>1.5. Совершая действия по акцепту настоящей публичной оферты, Заказчик подтверждает свою правоспособность и дееспособность, достижение Заказчиком возраста 18 лет, а также законное право Заказчика вступать в договорные отношения с Исполнителем. Заказчик подтверждает, что он ознакомлен, согласен, полностью и безоговорочно принимает все условия договора оферты.</p>
+            <p>1.6. Заказчик согласен, что акцепт Договора является фактом заключения Договора. Договор не требует скрепления печатями и/или подписания Заказчиком и Исполнителем и сохраняет при этом юридическую силу.</p>
+            <h4>2. Термины и определения</h4>
+            <p>В настоящей публичной оферте нижеприведенные термины используются в следующем значении:<br>
+            Исполнитель – осуществляет услуги сервиса по информационному и консультационному сопровождению, обучению, бронированию мест для прохождения лечения и (или) обследования и прочая сопутствующая деятельность<br>
+            Акцепт оферты - полное и безоговорочное принятие условий оферты путем осуществления действий Заказчиком. Оплата услуги осуществляется в полном объеме и является фактом заключения Договора.<br>
+            Договор оферты – настоящий публичный договор между Исполнителем и Заказчиком, который заключается посредством акцепта оферты в соответствие с законодательством РФ.<br>
+            Заказчик - дееспособное физическое лицо, достигшее 18 лет, имеющее законное право вступать в договорные отношения с Исполнителем, совершившее акцепт оферты.</p>
+            <h4>3. Предмет оферты и оплата услуг</h4>
+            <p>3.1. Исполнитель обязуется оказать Заказчику услуги сервиса по информационному и консультационному сопровождению, бронированию мест для прохождения лечения и (или) обследования и прочая сопутствующая деятельность с клиентом.<br>
+            3.2. Для получения Услуги Заказчику необходимо любым удобным способом забронировать дату и время путем ее согласования с Исполнителем.<br>
+            3.3. Заказчик обязан в течение одного рабочего дня после выставления счета на Услугу в размере 6200 руб. (шесть тысяч двести рублей 00 коп.) оплатить всю стоимость путем перевода денежных средств по реквизитам Исполнителя.<br>
+            3.4. В случае неоплаты Услуги, указанной в п. 3.3, дата и время оказания услуги аннулируется.<br>
+            3.5. При неявке Заказчика в забронированные дату и время оказания услуги, стоимость Услуги бронирования не возвращается.<br>
+            3.6. Заказчик имеет право, не позднее чем за 24 часа до времени оказания услуги перенести дату и время бронирования.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ блок для дополнительной ясности -->
+  <div class="section">
+    <div class="container">
+      <h2><i class="fas fa-question-circle"></i> Часто задаваемые вопросы</h2>
+      <div class="info-block">
+        <div class="faq-item"><div class="faq-question">❓ Можно ли приехать без предварительной записи?</div><div>Нет, обязательно требуется предварительная запись.</div></div>
+        <div class="faq-item"><div class="faq-question">❓ Как получить налоговый вычет?</div><div>Потребуется предьявить паспорт и ИНН при оплате в больнице. Подробнее — в разделе о вычете.</div></div>
+        <div class="faq-item"><div class="faq-question">❓ Нет возможности оплатить по квитанции, что делать?</div><div>Администратор предоставит номер карты. Это удобно, если нет возможности платить по реквизитам ИП.</div></div>
+        <div class="faq-item"><div class="faq-question">❓ Что такое «общесоматическое лечение»?</div><div>Это капельницы и уколы, направленные на общее укрепление организма, улучшение самочувствия, витаминную поддержку.</div></div>
+        <div class="faq-item"><div class="faq-question">❓ Как узнать точную стоимость дополнительных услуг?</div><div>Прайс-лист находится в кассе больницы. Администратор не располагает этими ценами.</div></div>
+       <div class="faq-item"><div class="faq-question">❓ Если я оформил(а) больничный, когда мне выходить на работу?</div><div>Больничный открывается в день заезда — закрывается в день выезда. Работник обязан приступить к работе со следующего дня после выезда (выписки).</div></div>
+        <div class="faq-item"><div class="faq-question">❓ Почему нет больничного на "Госуслугах" в день выезда?</div><div>В личном кабинете электронный листок нетрудоспособности появляется в день закрытия, не раньше 15:00-16:00. После того как данные поступили в Социальный фонд, они проходят проверку и попадают в базу данных. Госуслуги обновляют данные на основании базы СФР.</div></div>
+         <div class="faq-item"><div class="faq-question">❓ В больнице есть бассейн?</div><div>Нет, в больнице нет бассейна.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="flex-between">
+        <div><p><i class="fas fa-map-pin"></i> Лечение и обследование в Республике Марий Эл</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  function toggleCollapse(header) {
+    const content = header.nextElementSibling;
+    content.classList.toggle('show');
+    const icon = header.querySelector('i:last-child');
+    if (content.classList.contains('show')) {
+      icon.classList.remove('fa-chevron-down');
+      icon.classList.add('fa-chevron-up');
+    } else {
+      icon.classList.remove('fa-chevron-up');
+      icon.classList.add('fa-chevron-down');
+    }
+  }
+
+  const form = document.getElementById('bookingForm');
+  const resultBlock = document.getElementById('resultBlock');
+  const messageTextDiv = document.getElementById('messageText');
+  const copyBtn = document.getElementById('copyBtn');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const date = document.getElementById('visitDate').value;
+    const fio = document.getElementById('fullname').value.trim();
+    const region = document.getElementById('region').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const transferRadio = document.querySelector('input[name="transfer"]:checked');
+    const transfer = transferRadio ? transferRadio.value : 'Не указан';
+    const comment = document.getElementById('comment').value.trim();
+
+    if (!date || !fio || !region || !phone) {
+      alert('Пожалуйста, заполните все обязательные поля');
+      return;
+    }
+
+    let msg = `📋 ЗАЯВКА НА ЛЕЧЕНИЕ В МАРИЙ ЭЛ \n\n`;
+    msg += `📅 Дата заезда: ${date}\n`;
+    msg += `👤 ФИО: ${fio}\n`;
+    msg += `📍 Регион: ${region}\n`;
+    msg += `📞 Телефон: ${phone}\n`;
+    msg += `🚌 ${transfer}\n`;
+    if (comment) msg += `💬 ${comment}\n`;
+    msg += `\nХочу записаться. Со всей информацией ознакомился(ась).`;
+
+    messageTextDiv.innerText = msg;
+    resultBlock.classList.add('show');
+  });
+
+  copyBtn.addEventListener('click', function() {
+    navigator.clipboard.writeText(messageTextDiv.innerText).then(() => {
+      alert('Сообщение скопировано! Отправьте его в MAX на номер +7 902 672 14 54.');
+    }).catch(() => {
+      alert('Не удалось скопировать, скопируйте текст вручную.');
+    });
+  });
+</script>
+</body>
+</html>
